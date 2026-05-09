@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aatmanirbhar Nari - Home Business Enablement Portal | Empowering Women Entrepreneurs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF5722;
+            --primary-dark: #E64A19;
+            --primary-light: #FFCCBC;
+            --secondary: #00897B;
+            --secondary-dark: #00695C;
+            --secondary-light: #B2DFDB;
+            --accent: #E91E63;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #f44336;
+            --dark: #212121;
+            --gray: #757575;
+            --light-gray: #E0E0E0;
+            --bg-light: #F5F5F5;
+            --bg-white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --border-radius-lg: 16px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--bg-light);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 5%;
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE9E0 100%);
+            padding: 4rem 5%;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            justify-content: center;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            justify-content: center;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            background: var(--bg-white);
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: var(--border-radius-md);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 4rem 5%;
+            background: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 3rem;
+        }
+
+        .categories-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .category-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            text-align: center;
+            border-radius: var(--border-radius-md);
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Business Listings */
+        .businesses {
+            padding: 4rem 5%;
+            background: var(--bg-white);
+        }
+
+        .filters-bar {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-chip {
+            padding: 8px 20px;
+            border-radius: 30px;
+            background: var(--bg-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        .businesses-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .business-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--light-gray);
+        }
+
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .business-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .business-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .business-verified {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: var(--success);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .business-info {
+            padding: 1.5rem;
+        }
+
+        .business-name {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .business-location {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .business-rating {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+        }
+
+        .business-price {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Guidance Section */
+        .guidance {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: white;
+        }
+
+        .guidance-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .guidance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .guidance-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+        }
+
+        .guidance-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .guidance-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .guidance-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius-md);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-close {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--border-radius-sm);
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--light-gray);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .guidance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-white);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .mobile-nav.active {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 0.5rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: -2px;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card-dashboard {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .stat-number-dashboard {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Inquiry List */
+        .inquiry-list {
+            background: var(--bg-white);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+        }
+
+        .inquiry-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .inquiry-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .status-responded {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .status-completed {
+            background: var(--success);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <i class="fas fa-female"></i>
+                <span>Aatmanirbhar Nari</span>
+            </div>
+            <div class="nav-links">
+                <a onclick="navigateTo('home')" id="nav-home">Home</a>
+                <a onclick="navigateTo('businesses')" id="nav-businesses">Find Services</a>
+                <a onclick="navigateTo('guidance')" id="nav-guidance">Guidance</a>
+                <a onclick="navigateTo('dashboard')" id="nav-dashboard">Dashboard</a>
+                <button class="btn btn-outline" onclick="openModal('loginModal')" id="loginBtn">Login</button>
+                <button class="btn btn-primary" onclick="openModal('registerModal')" id="registerBtn">Register</button>
+                <button class="btn btn-secondary" onclick="logout()" id="logoutBtn" style="display: none;">Logout</button>
+            </div>
+            <div class="mobile-menu" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a onclick="navigateTo('home'); toggleMobileMenu()">Home</a>
+            <a onclick="navigateTo('businesses'); toggleMobileMenu()">Find Services</a>
+            <a onclick="navigateTo('guidance'); toggleMobileMenu()">Guidance</a>
+            <a onclick="navigateTo('dashboard'); toggleMobileMenu()">Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="mainContent"></div>
+
+    <!-- Hero Section Template -->
+    <template id="heroTemplate">
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Empowering <span>Women Entrepreneurs</span> to Build Successful Home Businesses</h1>
+                    <p>Join India's largest platform for women-led home businesses. Get guidance, find customers, and grow your business online.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="openModal('registerModal', 'entrepreneur')"><i class="fas fa-rocket"></i> Start Your Business</button>
+                        <button class="btn btn-outline" onclick="navigateTo('businesses')"><i class="fas fa-search"></i> Find Services Near You</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&h=500&fit=crop" alt="Women entrepreneur">
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" id="statEntrepreneurs">1,250+</div>
+                    <div class="stat-label">Women Entrepreneurs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statBusinesses">850+</div>
+                    <div class="stat-label">Active Businesses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statCustomers">5,000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statCities">25+</div>
+                    <div class="stat-label">Cities Covered</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2 class="section-title">Popular Business Categories</h2>
+            <p class="section-subtitle">Choose from a variety of home-based business opportunities</p>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('Tiffin Service')">
+                    <div class="category-icon">🍛</div>
+                    <h3>Tiffin Service</h3>
+                    <p>Homemade meals delivered fresh daily</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Tailoring')">
+                    <div class="category-icon">👗</div>
+                    <h3>Tailoring</h3>
+                    <p>Custom clothing and alterations</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Beauty Services')">
+                    <div class="category-icon">💅</div>
+                    <h3>Beauty Services</h3>
+                    <p>Parlour services at home</p>
+                </div>
+                <div class="category-card" onclick="filterByCategory('Handicrafts')">
+                    <div class="category-icon">🎨</div>
+                    <h3>Handicrafts</h3>
+                    <p>Traditional handmade products</p>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Businesses Section Template -->
+    <template id="businessesTemplate">
+        <section class="businesses">
+            <h2 class="section-title">Find Services Near You</h2>
+            <p class="section-subtitle">Discover talented women entrepreneurs in your neighborhood</p>
+            <div class="filters-bar" id="filtersBar"></div>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search by business name or location...">
+                <select class="search-input" id="categoryFilter" style="width: auto;">
+                    <option value="">All Categories</option>
+                    <option value="Tiffin Service">Tiffin Service</option>
+                    <option value="Tailoring">Tailoring</option>
+                    <option value="Beauty Services">Beauty Services</option>
+                    <option value="Handicrafts">Handicrafts</option>
+                </select>
+                <button class="btn btn-primary" onclick="searchBusinesses()"><i class="fas fa-search"></i> Search</button>
+            </div>
+            <div id="loadingSpinner" class="spinner" style="display: none;"></div>
+            <div class="businesses-grid" id="businessesGrid"></div>
+        </section>
+    </template>
+
+    <!-- Guidance Section Template -->
+    <template id="guidanceTemplate">
+        <section class="guidance">
+            <div class="guidance-container">
+                <h2 class="section-title" style="color: white;">Business Guidance & Resources</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Step-by-step guidance to start and grow your home business</p>
+                <div class="guidance-grid">
+                    <div class="guidance-card">
+                        <i class="fas fa-calculator"></i>
+                        <h3>Pricing Your Services</h3>
+                        <p>Learn how to calculate costs, set competitive prices, and maximize your profits.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showPricingGuide()">Learn More →</button>
+                    </div>
+                    <div class="guidance-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Licensing Basics</h3>
+                        <p>Understanding Udyam Registration, GST, FSSAI, and other required licenses.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showLicensingGuide()">Learn More →</button>
+                    </div>
+                    <div class="guidance-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Marketing Your Business</h3>
+                        <p>Digital marketing strategies, social media tips, and customer acquisition.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showMarketingGuide()">Learn More →</button>
+                    </div>
+                    <div class="guidance-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Customer Handling</h3>
+                        <p>Best practices for customer service, handling complaints, and building trust.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showCustomerGuide()">Learn More →</button>
+                    </div>
+                    <div class="guidance-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Digital Presence</h3>
+                        <p>Create WhatsApp Business, Google My Business, and social media presence.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showDigitalGuide()">Learn More →</button>
+                    </div>
+                    <div class="guidance-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Financial Management</h3>
+                        <p>Track expenses, manage cash flow, and save for taxes.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;" onclick="showFinanceGuide()">Learn More →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats" style="background: var(--bg-light);">
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">📚 50+</div>
+                    <div class="stat-label">Free Resources</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">🎥 20+</div>
+                    <div class="stat-label">Video Tutorials</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">📝 15+</div>
+                    <div class="stat-label">Templates</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">💡 100+</div>
+                    <div class="stat-label">Tips & Tricks</div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- Dashboard Section Template -->
+    <template id="dashboardTemplate">
+        <section class="businesses">
+            <h2 class="section-title">My Dashboard</h2>
+            <p class="section-subtitle">Manage your business and track performance</p>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchDashboardTab('overview')">Overview</button>
+                <button class="tab" onclick="switchDashboardTab('profile')">Business Profile</button>
+                <button class="tab" onclick="switchDashboardTab('inquiries')">Inquiries</button>
+                <button class="tab" onclick="switchDashboardTab('services')">Services</button>
+                <button class="tab" onclick="switchDashboardTab('analytics')">Analytics</button>
+            </div>
+            
+            <div id="dashboardOverview" class="dashboard-tab"></div>
+            <div id="dashboardProfile" class="dashboard-tab" style="display: none;"></div>
+            <div id="dashboardInquiries" class="dashboard-tab" style="display: none;"></div>
+            <div id="dashboardServices" class="dashboard-tab" style="display: none;"></div>
+            <div id="dashboardAnalytics" class="dashboard-tab" style="display: none;"></div>
+        </section>
+    </template>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> Login to Your Account</h2>
+                <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email or Mobile Number</label>
+                    <input type="text" id="loginEmail" required placeholder="Enter your email or mobile">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-arrow-right"></i> Login</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('registerModal')">Register here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Create Your Account</h2>
+                <span class="modal-close" onclick="closeModal('registerModal')">&times;</span>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="regMobile" required placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label>I want to register as</label>
+                    <select id="regRole">
+                        <option value="entrepreneur">Entrepreneur (Start a Business)</option>
+                        <option value="customer">Customer (Find Services)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-check"></i> Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="businessProfileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-store"></i> Create Business Profile</h2>
+                <span class="modal-close" onclick="closeModal('businessProfileModal')">&times;</span>
+            </div>
+            <form onsubmit="createBusinessProfile(event)">
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="businessName" required placeholder="e.g., Shanti Tiffin Services">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="businessCategory" required>
+                        <option value="Tiffin Service">Tiffin Service</option>
+                        <option value="Tailoring">Tailoring</option>
+                        <option value="Beauty Services">Beauty Services</option>
+                        <option value="Handicrafts">Handicrafts</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location (City, Area)</label>
+                    <input type="text" id="businessLocation" required placeholder="e.g., Andheri East, Mumbai">
+                </div>
+                <div class="form-group">
+                    <label>Business Description</label>
+                    <textarea id="businessDescription" rows="3" required placeholder="Describe your services and what makes you special..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Pricing Range (e.g., ₹200-500)</label>
+                    <input type="text" id="businessPrice" required placeholder="e.g., ₹200 - ₹500">
+                </div>
+                <div class="form-group">
+                    <label>Experience (Years)</label>
+                    <input type="number" id="businessExperience" placeholder="How many years of experience?">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-save"></i> Create Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="inquiryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-envelope"></i> Send Inquiry</h2>
+                <span class="modal-close" onclick="closeModal('inquiryModal')">&times;</span>
+            </div>
+            <form onsubmit="sendInquiryForm(event)">
+                <input type="hidden" id="inquiryBusinessId">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="inquiryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Mobile</label>
+                    <input type="tel" id="inquiryMobile" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="inquiryMessage" rows="4" required placeholder="Tell them what service you need..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" id="inquiryDate">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addServiceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus-circle"></i> Add Service</h2>
+                <span class="modal-close" onclick="closeModal('addServiceModal')">&times;</span>
+            </div>
+            <form onsubmit="addService(event)">
+                <div class="form-group">
+                    <label>Service Name</label>
+                    <input type="text" id="serviceName" required placeholder="e.g., Daily Lunch Tiffin">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="serviceDescription" rows="2" placeholder="Describe this service..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="servicePrice" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Service</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4><i class="fas fa-female"></i> Aatmanirbhar Nari</h4>
+                <p>Empowering women entrepreneurs to build successful home businesses across India.</p>
+                <p style="margin-top: 1rem;"><i class="fas fa-envelope"></i> support@aatmanirbharnari.com</p>
+                <p><i class="fas fa-phone"></i> +91 1800-123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a onclick="navigateTo('home')">Home</a>
+                <a onclick="navigateTo('businesses')">Find Services</a>
+                <a onclick="navigateTo('guidance')">Guidance</a>
+                <a onclick="navigateTo('dashboard')">Dashboard</a>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <a href="#" onclick="showHelp()">Help Center</a>
+                <a href="#" onclick="showContact()">Contact Us</a>
+                <a href="#" onclick="showReport()">Report an Issue</a>
+                <a href="#" onclick="showFAQs()">FAQs</a>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="#"><i class="fab fa-youtube"></i> YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Aatmanirbhar Nari. All rights reserved. Empowering Women Entrepreneurs.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Application State
+        let currentUser = null;
+        let userBusiness = null;
+        let userServices = [];
+        let userInquiries = [];
+        let allBusinesses = [];
+        let currentFilter = '';
+
+        // Initialize sample data
+        function initSampleData() {
+            allBusinesses = [
+                {
+                    id: 1,
+                    name: "Shanti Tiffin Services",
+                    owner: "Priya Sharma",
+                    ownerId: 101,
+                    category: "Tiffin Service",
+                    location: "Andheri East, Mumbai",
+                    description: "Fresh homely vegetarian tiffin delivered daily. Specializing in North Indian and Gujarati thali. We use pure ghee and fresh vegetables.",
+                    price: "₹200 - ₹350",
+                    rating: 4.8,
+                    reviews: 124,
+                    image: "https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=300&h=200&fit=crop",
+                    contact: "9876543210",
+                    experience: "5 years",
+                    verified: true,
+                    available: true
+                },
+                {
+                    id: 2,
+                    name: "Creative Stitches",
+                    owner: "Neha Gupta",
+                    ownerId: 102,
+                    category: "Tailoring",
+                    location: "Indiranagar, Bangalore",
+                    description: "Custom tailoring, designer blouses, and alteration services. Traditional and modern designs. Specializing in bridal wear.",
+                    price: "₹150 - ₹1000",
+                    rating: 4.9,
+                    reviews: 89,
+                    image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=300&h=200&fit=crop",
+                    contact: "9876543211",
+                    experience: "8 years",
+                    verified: true,
+                    available: true
+                },
+                {
+                    id: 3,
+                    name: "Glow Beauty Parlor",
+                    owner: "Anjali Verma",
+                    ownerId: 103,
+                    category: "Beauty Services",
+                    location: "Koregaon Park, Pune",
+                    description: "Professional beauty services at home. Bridal makeup, facials, threading, waxing, and more. Use high-quality products.",
+                    price: "₹300 - ₹1500",
+                    rating: 4.7,
+                    reviews: 156,
+                    image: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=300&h=200&fit=crop",
+                    contact: "9876543212",
+                    experience: "6 years",
+                    verified: true,
+                    available: true
+                },
+                {
+                    id: 4,
+                    name: "Artisan Handicrafts",
+                    owner: "Suman Devi",
+                    ownerId: 104,
+                    category: "Handicrafts",
+                    location: "Jaipur, Rajasthan",
+                    description: "Traditional Rajasthani handicrafts, home decor, and handmade gifts. Each piece is unique and handcrafted.",
+                    price: "₹100 - ₹2000",
+                    rating: 4.9,
+                    reviews: 67,
+                    image: "https://images.unsplash.com/photo-1565190468001-6df289dfeaa6?w=300&h=200&fit=crop",
+                    contact: "9876543213",
+                    experience: "10 years",
+                    verified: true,
+                    available: true
+                },
+                {
+                    id: 5,
+                    name: "Healthy Bites Tiffin",
+                    owner: "Kavita Singh",
+                    ownerId: 105,
+                    category: "Tiffin Service",
+                    location: "Dwarka, Delhi",
+                    description: "Healthy, low-oil, balanced meals. Perfect for working professionals and students. Diet-friendly options available.",
+                    price: "₹250 - ₹400",
+                    rating: 4.6,
+                    reviews: 92,
+                    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&h=200&fit=crop",
+                    contact: "9876543214",
+                    experience: "3 years",
+                    verified: false,
+                    available: true
+                },
+                {
+                    id: 6,
+                    name: "Elegant Embroidery",
+                    owner: "Ritu Kapoor",
+                    ownerId: 106,
+                    category: "Tailoring",
+                    location: "Lajpat Nagar, Delhi",
+                    description: "Custom embroidery, lehenga stitching, and designer suits. Traditional and contemporary designs.",
+                    price: "₹500 - ₹5000",
+                    rating: 4.8,
+                    reviews: 45,
+                    image: "https://images.unsplash.com/photo-1560243563-062bfc001d68?w=300&h=200&fit=crop",
+                    contact: "9876543215",
+                    experience: "12 years",
+                    verified: true,
+                    available: true
+                }
+            ];
+        }
+
+        // Navigation Functions
+        function navigateTo(page) {
+            // Update active nav
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            if (page === 'home') document.getElementById('nav-home').classList.add('active');
+            else if (page === 'businesses') document.getElementById('nav-businesses').classList.add('active');
+            else if (page === 'guidance') document.getElementById('nav-guidance').classList.add('active');
+            else if (page === 'dashboard') document.getElementById('nav-dashboard').classList.add('active');
+            
+            // Render page
+            const mainContent = document.getElementById('mainContent');
+            
+            if (page === 'home') {
+                const template = document.getElementById('heroTemplate');
+                mainContent.innerHTML = template.innerHTML;
+            } else if (page === 'businesses') {
+                const template = document.getElementById('businessesTemplate');
+                mainContent.innerHTML = template.innerHTML;
+                displayBusinesses();
+                setupFilters();
+            } else if (page === 'guidance') {
+                const template = document.getElementById('guidanceTemplate');
+                mainContent.innerHTML = template.innerHTML;
+            } else if (page === 'dashboard') {
+                if (!currentUser) {
+                    showToast('Please login to access dashboard', 'warning');
+                    openModal('loginModal');
+                    navigateTo('home');
+                    return;
+                }
+                const template = document.getElementById('dashboardTemplate');
+                mainContent.innerHTML = template.innerHTML;
+                loadDashboard();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function setupFilters() {
+            const filtersBar = document.getElementById('filtersBar');
+            const categories = ['All', 'Tiffin Service', 'Tailoring', 'Beauty Services', 'Handicrafts'];
+            filtersBar.innerHTML = categories.map(cat => `
+                <div class="filter-chip ${currentFilter === cat ? 'active' : ''}" onclick="filterByCategory('${cat}')">${cat}</div>
+            `).join('');
+        }
+
+        function filterByCategory(category) {
+            currentFilter = category;
+            setupFilters();
+            searchBusinesses();
+        }
+
+        function searchBusinesses() {
+            const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+            const category = document.getElementById('categoryFilter')?.value || currentFilter;
+            
+            let filtered = allBusinesses.filter(business => {
+                const matchesSearch = business.name.toLowerCase().includes(searchTerm) || 
+                                    business.location.toLowerCase().includes(searchTerm) ||
+                                    business.owner.toLowerCase().includes(searchTerm);
+                const matchesCategory = !category || category === 'All' || business.category === category;
+                return matchesSearch && matchesCategory;
+            });
+            
+            const grid = document.getElementById('businessesGrid');
+            if (filtered.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; grid-column: 1/-1; padding: 3rem;">No businesses found. Try different search criteria.</p>';
+            } else {
+                grid.innerHTML = filtered.map(business => `
+                    <div class="business-card" onclick="viewBusinessDetail(${business.id})">
+                        <div class="business-image" style="background-image: url('${business.image}')">
+                            <span class="business-category">${business.category}</span>
+                            ${business.verified ? '<span class="business-verified"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                        </div>
+                        <div class="business-info">
+                            <h3 class="business-name">${business.name}</h3>
+                            <div class="business-location"><i class="fas fa-map-marker-alt"></i> ${business.location}</div>
+                            <div class="business-rating">
+                                ${'★'.repeat(Math.floor(business.rating))}${'☆'.repeat(5-Math.floor(business.rating))}
+                                <span style="color: var(--gray);"> (${business.rating} · ${business.reviews} reviews)</span>
+                            </div>
+                            <div class="business-price">${business.price}</div>
+                            <div style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--gray);">
+                                <i class="fas fa-clock"></i> ${business.experience} experience
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function displayBusinesses() {
+            searchBusinesses();
+        }
+
+        function viewBusinessDetail(id) {
+            const business = allBusinesses.find(b => b.id === id);
+            if (!business) return;
+            
+            const modalHtml = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h2>${business.name}</h2>
+                        <span class="modal-close" onclick="closeModal('detailModal')">&times;</span>
+                    </div>
+                    <img src="${business.image}" style="width: 100%; border-radius: 8px; margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <span style="background: var(--primary-light); padding: 4px 12px; border-radius: 20px;">${business.category}</span>
+                        ${business.verified ? '<span style="background: var(--success); color: white; padding: 4px 12px; border-radius: 20px;"><i class="fas fa-check-circle"></i> Verified Business</span>' : ''}
+                    </div>
+                    <p><strong><i class="fas fa-user"></i> Owner:</strong> ${business.owner}</p>
+                    <p><strong><i class="fas fa-map-marker-alt"></i> Location:</strong> ${business.location}</p>
+                    <p><strong><i class="fas fa-align-left"></i> Description:</strong> ${business.description}</p>
+                    <p><strong><i class="fas fa-tag"></i> Pricing:</strong> ${business.price}</p>
+                    <p><strong><i class="fas fa-star"></i> Rating:</strong> ${'★'.repeat(Math.floor(business.rating))} (${business.rating}/5 from ${business.reviews} reviews)</p>
+                    <p><strong><i class="fas fa-briefcase"></i> Experience:</strong> ${business.experience}</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button class="btn btn-primary" style="flex: 1;" onclick="openInquiryModal(${business.id})">
+                            <i class="fas fa-envelope"></i> Send Inquiry
+                        </button>
+                        <button class="btn btn-outline" style="flex: 1;" onclick="callBusiness('${business.contact}')">
+                            <i class="fas fa-phone"></i> Call Now
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            let modal = document.getElementById('detailModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'detailModal';
+                modal.className = 'modal';
+                document.body.appendChild(modal);
+            }
+            modal.innerHTML = modalHtml;
+            modal.classList.add('active');
+        }
+
+        function openInquiryModal(businessId) {
+            if (!currentUser) {
+                closeModal('detailModal');
+                showToast('Please login to send inquiries', 'warning');
+                openModal('loginModal');
+                return;
+            }
+            document.getElementById('inquiryBusinessId').value = businessId;
+            document.getElementById('inquiryName').value = currentUser.name || '';
+            document.getElementById('inquiryMobile').value = currentUser.mobile || '';
+            closeModal('detailModal');
+            openModal('inquiryModal');
+        }
+
+        function sendInquiryForm(event) {
+            event.preventDefault();
+            const businessId = parseInt(document.getElementById('inquiryBusinessId').value);
+            const business = allBusinesses.find(b => b.id === businessId);
+            const inquiry = {
+                id: Date.now(),
+                businessId: businessId,
+                businessName: business.name,
+                customerName: document.getElementById('inquiryName').value,
+                customerMobile: document.getElementById('inquiryMobile').value,
+                message: document.getElementById('inquiryMessage').value,
+                date: document.getElementById('inquiryDate').value,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+            userInquiries.push(inquiry);
+            closeModal('inquiryModal');
+            showToast(`Inquiry sent to ${business.name}! They will contact you soon.`, 'success');
+        }
+
+        function callBusiness(phone) {
+            window.location.href = `tel:${phone}`;
+        }
+
+        // Dashboard Functions
+        function loadDashboard() {
+            if (!currentUser) return;
+            
+            if (currentUser.role === 'entrepreneur') {
+                loadEntrepreneurDashboard();
+            } else {
+                loadCustomerDashboard();
+            }
+        }
+
+        function loadEntrepreneurDashboard() {
+            const overviewTab = document.getElementById('dashboardOverview');
+            const profileTab = document.getElementById('dashboardProfile');
+            const inquiriesTab = document.getElementById('dashboardInquiries');
+            const servicesTab = document.getElementById('dashboardServices');
+            const analyticsTab = document.getElementById('dashboardAnalytics');
+            
+            // Overview
+            overviewTab.innerHTML = `
+                <div class="dashboard-stats">
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${userBusiness ? 1 : 0}</div>
+                        <div>Business Profile</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${userServices.length}</div>
+                        <div>Services Offered</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${userInquiries.filter(i => i.businessId === userBusiness?.id).length}</div>
+                        <div>Total Inquiries</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">0</div>
+                        <div>Completed Orders</div>
+                    </div>
+                </div>
+                <div style="background: var(--secondary); color: white; padding: 2rem; border-radius: var(--border-radius-md); text-align: center;">
+                    <h3>Welcome back, ${currentUser.name}!</h3>
+                    <p>Your business is reaching more customers every day.</p>
+                    ${!userBusiness ? '<button class="btn btn-primary" style="margin-top: 1rem;" onclick="openModal(\'businessProfileModal\')"><i class="fas fa-plus"></i> Create Business Profile</button>' : ''}
+                </div>
+                <div style="margin-top: 2rem; padding: 1.5rem; background: var(--primary-light); border-radius: var(--border-radius-md);">
+                    <h4><i class="fas fa-lightbulb"></i> Tip of the Day</h4>
+                    <p>Add high-quality photos of your work to get 3x more inquiries from customers!</p>
+                </div>
+            `;
+            
+            // Profile Tab
+            if (userBusiness) {
+                profileTab.innerHTML = `
+                    <div style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius-md);">
+                        <h3>${userBusiness.name}</h3>
+                        <p><strong>Category:</strong> ${userBusiness.category}</p>
+                        <p><strong>Location:</strong> ${userBusiness.location}</p>
+                        <p><strong>Description:</strong> ${userBusiness.description}</p>
+                        <p><strong>Pricing:</strong> ${userBusiness.price}</p>
+                        <button class="btn btn-outline" onclick="openModal('businessProfileModal')"><i class="fas fa-edit"></i> Edit Profile</button>
+                    </div>
+                `;
+            } else {
+                profileTab.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; background: var(--bg-white); border-radius: var(--border-radius-md);">
+                        <i class="fas fa-store" style="font-size: 3rem; color: var(--gray);"></i>
+                        <p style="margin-top: 1rem;">You haven't created a business profile yet.</p>
+                        <button class="btn btn-primary" onclick="openModal('businessProfileModal')">Create Business Profile</button>
+                    </div>
+                `;
+            }
+            
+            // Inquiries Tab
+            const businessInquiries = userInquiries.filter(i => i.businessId === userBusiness?.id);
+            if (businessInquiries.length > 0) {
+                inquiriesTab.innerHTML = `
+                    <div class="inquiry-list">
+                        ${businessInquiries.map(inquiry => `
+                            <div class="inquiry-item">
+                                <div>
+                                    <strong>${inquiry.customerName}</strong><br>
+                                    <small>${inquiry.message.substring(0, 100)}...</small><br>
+                                    <small><i class="fas fa-phone"></i> ${inquiry.customerMobile}</small>
+                                </div>
+                                <div>
+                                    <span class="inquiry-status status-${inquiry.status}">${inquiry.status}</span>
+                                    <button class="btn btn-sm btn-secondary" onclick="respondToInquiry(${inquiry.id})" style="margin-top: 0.5rem;">Respond</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                inquiriesTab.innerHTML = `<p style="text-align: center; padding: 3rem;">No inquiries yet. Share your business to get inquiries!</p>`;
+            }
+            
+            // Services Tab
+            if (userServices.length > 0) {
+                servicesTab.innerHTML = `
+                    <button class="btn btn-primary" onclick="openModal('addServiceModal')" style="margin-bottom: 1rem;"><i class="fas fa-plus"></i> Add Service</button>
+                    <div class="inquiry-list">
+                        ${userServices.map(service => `
+                            <div class="inquiry-item">
+                                <div>
+                                    <strong>${service.name}</strong><br>
+                                    <small>${service.description}</small><br>
+                                    <strong>₹${service.price}</strong>
+                                </div>
+                                <button class="btn btn-danger btn-sm" onclick="deleteService(${service.id})">Delete</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                servicesTab.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p>No services added yet.</p>
+                        <button class="btn btn-primary" onclick="openModal('addServiceModal')">Add Your First Service</button>
+                    </div>
+                `;
+            }
+            
+            // Analytics Tab
+            analyticsTab.innerHTML = `
+                <div class="dashboard-stats">
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${Math.floor(Math.random() * 100)}</div>
+                        <div>Profile Views (Last 30 days)</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${businessInquiries.length}</div>
+                        <div>Inquiries Received</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${businessInquiries.filter(i => i.status === 'responded').length}</div>
+                        <div>Responses Sent</div>
+                    </div>
+                </div>
+                <div style="background: var(--bg-white); padding: 2rem; border-radius: var(--border-radius-md); margin-top: 1rem;">
+                    <h4>Growth Tips</h4>
+                    <ul style="margin-top: 1rem; margin-left: 1.5rem;">
+                        <li>Respond to inquiries within 2 hours for better conversion</li>
+                        <li>Share your business link on WhatsApp and social media</li>
+                        <li>Ask satisfied customers to leave reviews</li>
+                        <li>Add photos of your work regularly</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        function loadCustomerDashboard() {
+            const overviewTab = document.getElementById('dashboardOverview');
+            const myInquiries = userInquiries.filter(i => i.customerName === currentUser.name);
+            
+            overviewTab.innerHTML = `
+                <div class="dashboard-stats">
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${myInquiries.length}</div>
+                        <div>Inquiries Sent</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">${myInquiries.filter(i => i.status === 'responded').length}</div>
+                        <div>Responses Received</div>
+                    </div>
+                    <div class="stat-card-dashboard">
+                        <div class="stat-number-dashboard">0</div>
+                        <div>Services Used</div>
+                    </div>
+                </div>
+                <div style="background: var(--secondary); color: white; padding: 2rem; border-radius: var(--border-radius-md); text-align: center;">
+                    <h3>Welcome back, ${currentUser.name}!</h3>
+                    <p>Discover talented women entrepreneurs near you.</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem; background: white; color: var(--secondary);" onclick="navigateTo('businesses')">Browse Services →</button>
+                </div>
+            `;
+            
+            const inquiriesTab = document.getElementById('dashboardInquiries');
+            if (myInquiries.length > 0) {
+                inquiriesTab.innerHTML = `
+                    <div class="inquiry-list">
+                        ${myInquiries.map(inquiry => `
+                            <div class="inquiry-item">
+                                <div>
+                                    <strong>${inquiry.businessName}</strong><br>
+                                    <small>${inquiry.message.substring(0, 100)}...</small><br>
+                                    <small><i class="fas fa-calendar"></i> ${inquiry.date || 'Not specified'}</small>
+                                </div>
+                                <div>
+                                    <span class="inquiry-status status-${inquiry.status}">${inquiry.status}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                inquiriesTab.innerHTML = `<p style="text-align: center; padding: 3rem;">You haven't sent any inquiries yet. <a href="#" onclick="navigateTo('businesses')">Browse services</a> to get started!</p>`;
+            }
+            
+            document.getElementById('dashboardProfile').innerHTML = `<p style="text-align: center; padding: 3rem;">Profile information coming soon.</p>`;
+            document.getElementById('dashboardServices').innerHTML = `<p style="text-align: center; padding: 3rem;">Your service history will appear here.</p>`;
+            document.getElementById('dashboardAnalytics').innerHTML = `<p style="text-align: center; padding: 3rem;">Analytics coming soon.</p>`;
+        }
+
+        function switchDashboardTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.dashboard-tab').forEach(tab => tab.style.display = 'none');
+            
+            if (tabName === 'overview') {
+                document.querySelector('.tab').classList.add('active');
+                document.getElementById('dashboardOverview').style.display = 'block';
+            } else {
+                document.querySelector(`.tab:nth-child(${tabName === 'profile' ? 2 : tabName === 'inquiries' ? 3 : tabName === 'services' ? 4 : 5})`).classList.add('active');
+                document.getElementById(`dashboard${tabName.charAt(0).toUpperCase() + tabName.slice(1)}`).style.display = 'block';
+            }
+        }
+
+        // Business Functions
+        function createBusinessProfile(event) {
+            event.preventDefault();
+            userBusiness = {
+                id: Date.now(),
+                name: document.getElementById('businessName').value,
+                category: document.getElementById('businessCategory').value,
+                location: document.getElementById('businessLocation').value,
+                description: document.getElementById('businessDescription').value,
+                price: document.getElementById('businessPrice').value,
+                experience: document.getElementById('businessExperience').value || '1 year',
+                owner: currentUser.name,
+                ownerId: currentUser.id
+            };
+            closeModal('businessProfileModal');
+            showToast('Business profile created successfully! Pending admin approval.', 'success');
+            loadDashboard();
+        }
+
+        function addService(event) {
+            event.preventDefault();
+            const service = {
+                id: Date.now(),
+                name: document.getElementById('serviceName').value,
+                description: document.getElementById('serviceDescription').value,
+                price: document.getElementById('servicePrice').value
+            };
+            userServices.push(service);
+            closeModal('addServiceModal');
+            showToast('Service added successfully!', 'success');
+            loadDashboard();
+        }
+
+        function deleteService(id) {
+            userServices = userServices.filter(s => s.id !== id);
+            showToast('Service deleted', 'info');
+            loadDashboard();
+        }
+
+        function respondToInquiry(id) {
+            const inquiry = userInquiries.find(i => i.id === id);
+            if (inquiry) {
+                inquiry.status = 'responded';
+                showToast(`Response sent to ${inquiry.customerName}!`, 'success');
+                loadDashboard();
+            }
+        }
+
+        // Auth Functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Demo login - In production, this would call an API
+            currentUser = {
+                id: Date.now(),
+                name: email.split('@')[0],
+                email: email,
+                role: 'customer'
+            };
+            
+            closeModal('loginModal');
+            showToast(`Welcome back, ${currentUser.name}!`, 'success');
+            updateAuthUI();
+            navigateTo('dashboard');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const mobile = document.getElementById('regMobile').value;
+            const role = document.getElementById('regRole').value;
+            
+            currentUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                mobile: mobile,
+                role: role
+            };
+            
+            closeModal('registerModal');
+            showToast(`Welcome to Aatmanirbhar Nari, ${name}!`, 'success');
+            updateAuthUI();
+            
+            if (role === 'entrepreneur') {
+                setTimeout(() => openModal('businessProfileModal'), 500);
+            } else {
+                navigateTo('dashboard');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            userBusiness = null;
+            userServices = [];
+            showToast('Logged out successfully', 'info');
+            updateAuthUI();
+            navigateTo('home');
+        }
+
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const dashboardNav = document.getElementById('nav-dashboard');
+            
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-flex';
+                dashboardNav.style.display = 'inline-block';
+            } else {
+                loginBtn.style.display = 'inline-flex';
+                registerBtn.style.display = 'inline-flex';
+                logoutBtn.style.display = 'none';
+                dashboardNav.style.display = 'none';
+            }
+        }
+
+        // Guidance Functions
+        function showPricingGuide() {
+            showToast('Pricing Guide: Calculate material costs + labor + overhead + 20-30% profit margin. Research competitor prices.', 'info');
+        }
+        
+        function showLicensingGuide() {
+            showToast('Licensing: Udyam Registration (free online), GST if turnover > ₹20L, FSSAI for food businesses, Shop & Establishment Act.', 'info');
+        }
+        
+        function showMarketingGuide() {
+            showToast('Marketing: Create WhatsApp Business account, share before/after photos, ask for reviews, offer referral discounts.', 'info');
+        }
+        
+        function showCustomerGuide() {
+            showToast('Customer Service: Respond within 2 hours, be polite, handle complaints professionally, follow up after service.', 'info');
+        }
+        
+        function showDigitalGuide() {
+            showToast('Digital Presence: Set up Google My Business, create Instagram page, use Canva for posts, collect customer photos.', 'info');
+        }
+        
+        function showFinanceGuide() {
+            showToast('Finance: Track all expenses, save receipts, maintain separate bank account, save 30% for taxes.', 'info');
+        }
+
+        // Footer Functions
+        function showHelp() { showToast('Help Center: Visit our FAQ section or call +91 1800-123-4567', 'info'); }
+        function showContact() { showToast('Contact: support@aatmanirbharnari.com | +91 1800-123-4567', 'info'); }
+        function showReport() { showToast('Report an issue: Click on "Report" button on any business profile or email support', 'info'); }
+        function showFAQs() { showToast('FAQs: Check our comprehensive FAQ section in Help Center', 'info'); }
+
+        // Modal Functions
+        function openModal(modalId, role = null) {
+            if (role && modalId === 'registerModal') {
+                document.getElementById('regRole').value = role;
+            }
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('active');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileNav').classList.toggle('active');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            const colors = { success: 'var(--success)', warning: 'var(--warning)', danger: 'var(--danger)', info: 'var(--secondary)' };
+            toast.style.background = colors[type] || colors.success;
+            toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i> ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Initialize
+        initSampleData();
+        updateAuthUI();
+        navigateTo('home');
+    </script>
+</body>
+</html>
